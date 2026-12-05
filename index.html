@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyQuest — School Planner, Study Coins, Vault & Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: GRAPHICAL WEBSITE LANDING PAGE                                  -->
+  <!-- ======================================================================= -->
+  <div id="landingPageView" class="min-h-screen flex flex-col">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+            SQ
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight">StudyQuest</span>
+            <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+              by Useful_Gang
+            </span>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#featuresSection" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Features</a>
+          <a href="#howToUseSection" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">How to Use</a>
+          <a href="#authorSection" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Useful_Gang</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="landingDarkBtn" type="button" title="Toggle Theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-300 transition">
+            <span class="dark:hidden">🌙</span>
+            <span class="hidden dark:inline">☀️</span>
+          </button>
+          <button id="navLoginBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+            Sign In
+          </button>
+          <button id="navSignupBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-300 text-xs font-semibold">
+              <span>🪙 Earn Study Coins</span>
+              <span>•</span>
+              <span>📁 Offline Study Vault</span>
+              <span>•</span>
+              <span>📅 Weekly Schedule</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+              Turn Your Schoolwork Into a <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-amber-500">Rewarding Study Quest</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              StudyQuest is a school planner and study tracker created by <strong class="text-slate-900 dark:text-white">Useful_Gang</strong>. Organize your school subjects, earn Study Coins for completing coursework, save offline study files and YouTube lesson links with thumbnails, and plan a weekly study schedule—online or offline.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="heroUseOnlineBtn" type="button" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/20 transition flex items-center gap-2">
+                <span>🚀 Use Online Now</span>
+              </button>
+              <button id="heroDownloadAppBtn" type="button" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+                <span>⬇️ Download Offline App (.html)</span>
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Free forever • Works with or without internet • The offline download boots straight into the StudyQuest app.
+            </p>
+          </div>
+
+          <!-- Graphical Live Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="animate-float rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-xs font-mono text-slate-400">StudyQuest Workspace</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                  🪙 42 / 50 Coins
+                </span>
+              </div>
+
+              <!-- Mini Coin Progress Bar -->
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white space-y-2">
+                <div class="flex justify-between text-xs font-semibold opacity-90">
+                  <span>Term Coin Bank Goal</span>
+                  <span>84% Reached</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-300 rounded-full" style="width: 84%"></div>
+                </div>
+                <p class="text-xs text-indigo-100">Complete 2 more tasks to unlock your Term Milestone!</p>
+              </div>
+
+              <!-- Mini Sample Checklist -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+                    <span class="text-xs sm:text-sm font-medium line-through text-slate-400">Algebra Quadratic Worksheet</span>
+                  </div>
+                  <span class="text-xs font-bold text-amber-600 dark:text-amber-400">+5 🪙</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded-md border-2 border-indigo-500"></span>
+                    <span class="text-xs sm:text-sm font-semibold">Cell Biology Revision Video</span>
+                  </div>
+                  <span class="text-xs font-bold text-amber-600 dark:text-amber-400">+4 🪙</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-base">📅</span>
+                    <span class="text-xs sm:text-sm font-medium">Wed 4:30 PM • English Essay Prep</span>
+                  </div>
+                  <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Scheduled</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section (Graphical Cards matching README) -->
+      <section id="featuresSection" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Everything Included</span>
+          <h2 class="text-3xl font-extrabold tracking-tight">Built for Focused, Rewarding Studying</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Every tool you need to manage school subjects, revision links, study files, and weekly routines in one clean interface.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">🪙</div>
+            <h3 class="font-bold text-lg">Study Coins & Term Coin Bank</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Assign coin rewards to homework, worksheets, projects, and quizzes, and track your live progress toward a customizable term coin goal.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">📚</div>
+            <h3 class="font-bold text-lg">School Subjects & Checklists</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Organize tasks by subject with categories, priority levels, due dates, instant search, list/grid view toggles, and drag-and-drop reordering.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">🎬</div>
+            <h3 class="font-bold text-lg">Offline Study Vault & YouTube Links</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Store local study files and notes offline in the browser, and paste YouTube URLs to preview video titles and thumbnails before opening them on YouTube.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">📅</div>
+            <h3 class="font-bold text-lg">Weekly Study Schedule</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Plan study sessions from Monday to Sunday with custom start times, linked school subjects, study topics, and bonus coin rewards.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xl">👤</div>
+            <h3 class="font-bold text-lg">Student Accounts & Guest Mode</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Sign up for an isolated student profile, sign in anytime, or jump straight in as a guest with automatic browser persistence.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl">💾</div>
+            <h3 class="font-bold text-lg">Direct App-Only Offline Download</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Download <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">StudyQuest-App.html</code> to your computer—stripped of website pages so it boots straight into the StudyQuest app offline.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-Start / How to Use Section -->
+      <section id="howToUseSection" class="py-14 px-4 sm:px-6 bg-slate-100/80 dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto space-y-8">
+          <div class="text-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Quick Start Guide</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">How to Use StudyQuest</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">1</div>
+              <h3 class="font-bold text-base">Launch Online or Offline</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Open StudyQuest in your browser and click <strong>Use Online Now</strong>, or click <strong>Download Offline App (.html)</strong> to save a standalone copy that boots directly into the app without internet.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">2</div>
+              <h3 class="font-bold text-base">Sign Up or Continue as Guest</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Create a local student profile to keep your subjects, coins, and schedule saved separately, or jump right in using Guest mode.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">3</div>
+              <h3 class="font-bold text-base">Earn Coins & Organize Revision</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Add tasks with coin rewards, save offline notes and YouTube study videos with automatic thumbnail previews, and schedule Monday–Sunday study blocks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Author Bio & Community Section (Useful_Gang) -->
+      <section id="authorSection" class="py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-10 shadow-xl border border-indigo-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-semibold">
+              <span>🛠️ Website Author & Creator</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Created by Useful_Gang</h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Useful_Gang builds practical, student-friendly web tools, productivity apps, and creative projects designed to make everyday studying simpler and more engaging. Subscribe on YouTube for tutorials and updates, or join the Discord server to share feedback and feature ideas!
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+            <a href="https://www.youtube.com/@Useful_Gang" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm text-center transition shadow-md flex items-center justify-center gap-2">
+              <span>▶️ YouTube (@Useful_Gang)</span>
+            </a>
+            <a href="https://discord.gg/ngMS4skE8" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm text-center transition shadow-md flex items-center justify-center gap-2">
+              <span>💬 Join Useful_Gang Discord</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 text-xs text-slate-500 dark:text-slate-400">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© 2026 <strong>StudyQuest</strong> — Built by <strong>Useful_Gang</strong>.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.youtube.com/@Useful_Gang" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400">YouTube</a>
+          <a href="https://discord.gg/ngMS4skE8" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400">Discord</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: STUDENT SIGN IN & SIGN UP PORTAL                                -->
+  <!-- ======================================================================= -->
+  <div id="authPageView" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100 dark:bg-slate-950">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-6 animate-pop">
+      <div class="flex items-center justify-between">
+        <button id="backToLandingBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1">
+          <span>← Back to Website</span>
+        </button>
+        <button id="authDownloadBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          ⬇️ Download App
+        </button>
+      </div>
+
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-md">
+          SQ
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Student Portal</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Sign in to load your saved subjects, Study Coins, and schedule.
+        </p>
+      </div>
+
+      <!-- Auth Mode Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">
+        <button id="tabSignInBtn" type="button" class="py-2 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400 transition">
+          Sign In
+        </button>
+        <button id="tabSignUpBtn" type="button" class="py-2 rounded-lg text-slate-600 dark:text-slate-400 transition">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signInForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Student Email or Username</label>
+          <input id="loginEmailInput" type="text" required placeholder="alex@school.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Password</label>
+          <input id="loginPasswordInput" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="authErrorMsg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+          Sign In to StudyQuest
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signUpForm" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Student Full Name</label>
+          <input id="signupNameInput" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Grade / Class</label>
+          <input id="signupGradeInput" type="text" placeholder="Grade 10 • Science Track" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Email or Username</label>
+          <input id="signupEmailInput" type="text" required placeholder="alex@school.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Create Password</label>
+          <input id="signupPasswordInput" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="signupErrorMsg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+          Create Student Account
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+        <button id="continueGuestBtn" type="button" class="w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 transition">
+          Continue as Guest Student →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: MAIN STUDYQUEST STUDENT APPLICATION                             -->
+  <!-- ======================================================================= -->
+  <div id="mainAppWorkspace" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-80 shrink-0 bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col gap-5">
+      <!-- Brand & User Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shadow-sm">SQ</div>
+          <div>
+            <div class="font-extrabold text-base leading-none">StudyQuest</div>
+            <div id="sidebarUserLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Guest Student</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="appDarkToggleBtn" type="button" title="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">
+            🌓
+          </button>
+          <button id="exitToWebsiteBtn" type="button" title="Exit to Website / Account" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            Exit
+          </button>
+        </div>
+      </div>
+
+      <!-- Term Study Coin Bank Card -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white shadow-md space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-100">🪙 Term Coin Bank</span>
+          <button id="editCoinGoalBtn" type="button" class="text-xs underline text-amber-100 hover:text-white">
+            Edit Goal
+          </button>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div class="text-2xl font-extrabold">
+            <span id="sidebarEarnedCoins">0</span>
+            <span class="text-sm font-semibold text-amber-100">/ <span id="sidebarCoinGoal">50</span> Coins</span>
+          </div>
+          <span id="sidebarCoinPercent" class="text-xs font-bold bg-black/20 px-2 py-0.5 rounded-full">0%</span>
+        </div>
+        <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+          <div id="sidebarCoinBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- School Subjects Navigation -->
+      <div class="space-y-2 flex-1 overflow-y-auto custom-scroll">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+          <span>School Subjects</span>
+          <span id="subjectCountBadge">0</span>
+        </div>
+        <div id="subjectsListContainer" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Add New School Subject Form -->
+      <form id="addSubjectForm" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
+        <div class="text-xs font-bold text-slate-700 dark:text-slate-300">+ Add School Subject</div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="newSubjectName" type="text" required placeholder="Subject name" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="newSubjectCode" type="text" maxlength="5" placeholder="CODE" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs uppercase font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="newSubjectIcon" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="📐">📐 Math</option>
+            <option value="🔬">🔬 Science</option>
+            <option value="📖">📖 English</option>
+            <option value="🌍">🌍 History</option>
+            <option value="💻">💻 Computing</option>
+            <option value="🎨">🎨 Art</option>
+            <option value="🎵">🎵 Music</option>
+          </select>
+          <select id="newSubjectTheme" class="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+            <option value="indigo">Indigo</option>
+            <option value="emerald">Emerald</option>
+            <option value="amber">Amber</option>
+            <option value="rose">Rose</option>
+            <option value="violet">Violet</option>
+          </select>
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+            Add
+          </button>
+        </div>
+      </form>
+
+      <!-- Standalone App-Only Offline Download Button -->
+      <button id="sidebarDownloadBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+        <span>⬇️ Download Standalone App (.html)</span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+      <!-- Personalized Student Greeting Banner -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h1 id="welcomeStudentHeading" class="text-lg sm:text-xl font-extrabold">Welcome back, Student!</h1>
+            <button id="editStudentNameBtn" type="button" class="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+              Edit Name
+            </button>
+          </div>
+          <p id="encouragementQuote" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Every small study session builds unstoppable momentum. You've got this!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="clearAllWorkspaceBtn" type="button" class="px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-900/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
+            Clear All Tasks & Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Overview Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Subject Progress</div>
+          <div id="kpiSubjectProgress" class="text-2xl font-extrabold mt-1 text-indigo-600 dark:text-indigo-400">0%</div>
+          <div id="kpiSubjectFraction" class="text-xs text-slate-400 mt-0.5">0 of 0 completed</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Study Coins Earned</div>
+          <div id="kpiTotalCoins" class="text-2xl font-extrabold mt-1 text-amber-500">0 🪙</div>
+          <div class="text-xs text-slate-400 mt-0.5">Tasks + Schedule</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Offline Study Vault</div>
+          <div id="kpiVaultCount" class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0</div>
+          <div class="text-xs text-slate-400 mt-0.5">Files & YouTube lessons</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Weekly Sessions</div>
+          <div id="kpiScheduleCount" class="text-2xl font-extrabold mt-1 text-violet-600 dark:text-violet-400">0</div>
+          <div class="text-xs text-slate-400 mt-0.5">Planned this week</div>
+        </div>
+      </div>
+
+      <!-- Workspace Mode Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <button id="tabSubjectWorkspaceBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+            📋 Subject Checklist & Study Vault
+          </button>
+          <button id="tabScheduleWorkspaceBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+            📅 Weekly Study Schedule
+          </button>
+        </div>
+
+        <div id="activeSubjectHeaderBadge" class="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200">
+          <span id="activeSubjectIcon">📐</span>
+          <span id="activeSubjectTitle">Mathematics</span>
+          <span id="activeSubjectCodePill" class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">MATH</span>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB A: SUBJECT CHECKLIST & OFFLINE STUDY VAULT                      -->
+      <!-- =================================================================== -->
+      <div id="subjectWorkspaceView" class="space-y-6">
+        <!-- Add New Study Task Form -->
+        <form id="addTaskForm" class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Add Study Task to Current Subject</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="taskTitleInput" type="text" required placeholder="e.g., Complete Chapter 5 Algebra Problems..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="taskCategoryInput" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium">
+              <option value="Homework">📝 Homework</option>
+              <option value="Study Video">🎬 Study Video</option>
+              <option value="Worksheet">📄 Worksheet</option>
+              <option value="Project">🧪 Project</option>
+              <option value="Quiz">🎯 Quiz Prep</option>
+            </select>
+            <select id="taskPriorityInput" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium">
+              <option value="medium">Medium Priority</option>
+              <option value="high">High Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+            <select id="taskCoinsInput" class="sm:col-span-1 px-2 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-amber-600">
+              <option value="2">+2 🪙</option>
+              <option value="3">+3 🪙</option>
+              <option value="5" selected>+5 🪙</option>
+              <option value="8">+8 🪙</option>
+              <option value="10">+10 🪙</option>
+            </select>
+            <input id="taskDueDateInput" type="date" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              + Add Task
+            </button>
+          </div>
+        </form>
+
+        <!-- Filter, Search & View Mode Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-filter="all" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">All</button>
+            <button type="button" data-filter="active" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Pending</button>
+            <button type="button" data-filter="completed" class="task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Completed</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="taskSearchInput" type="text" placeholder="Search tasks..." class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="toggleViewModeBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+              Grid View
+            </button>
+          </div>
+        </div>
+
+        <!-- Tasks Container -->
+        <div id="tasksContainer" class="space-y-2.5"></div>
+
+        <!-- Offline Study Vault & YouTube Lesson Preview -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold flex items-center gap-2">
+                <span>📁 Offline Study Vault & YouTube Lessons</span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Save local study files offline or paste any YouTube URL to preview its thumbnail & title before opening on YouTube.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Add YouTube Study Lesson -->
+            <form id="addYoutubeVaultForm" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="text-xs font-bold text-rose-600 dark:text-rose-400">▶️ Add YouTube Study Lesson</div>
+              <input id="ytUrlInput" type="url" required placeholder="Paste YouTube URL (https://youtube.com/watch?v=...)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              <input id="ytTitleInput" type="text" placeholder="Lesson title (auto-fills from YouTube URL)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+
+              <!-- Live YouTube Thumbnail Preview Card -->
+              <div id="ytLivePreviewCard" class="hidden rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center gap-3 p-2">
+                <img id="ytPreviewThumb" src="" alt="YouTube Thumbnail" class="w-24 h-14 object-cover rounded-lg shrink-0 bg-slate-200" />
+                <div class="min-w-0 flex-1">
+                  <div id="ytPreviewTitle" class="text-xs font-bold truncate">YouTube Video Preview</div>
+                  <div id="ytPreviewChannel" class="text-[11px] text-slate-500 truncate">YouTube</div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
+                Save & Open on YouTube ↗
+              </button>
+            </form>
+
+            <!-- Upload Local Study File to Offline Vault -->
+            <form id="addFileVaultForm" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">📄 Store Offline Study File / Note</div>
+                <input id="vaultFileInput" type="file" required class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700" />
+                <input id="vaultFileNoteInput" type="text" placeholder="Optional label (e.g., Formula Sheet PDF)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+              </div>
+              <button type="submit" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                Save File to Offline Vault
+              </button>
+            </form>
+          </div>
+
+          <!-- Saved Vault Items Grid -->
+          <div id="vaultItemsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB B: WEEKLY STUDY SCHEDULE                                        -->
+      <!-- =================================================================== -->
+      <div id="scheduleWorkspaceView" class="hidden space-y-5">
+        <form id="addScheduleForm" class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Add Weekly Study Session</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="scheduleDayInput" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+            <input id="scheduleTimeInput" type="time" value="16:30" required class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <select id="scheduleSubjectInput" class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"></select>
+            <input id="scheduleTopicInput" type="text" required placeholder="Study topic (e.g., Practice past paper)" class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <select id="scheduleCoinsInput" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-amber-600">
+              <option value="3">+3 🪙</option>
+              <option value="5" selected>+5 🪙</option>
+              <option value="10">+10 🪙</option>
+            </select>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              + Add to Weekly Schedule
+            </button>
+          </div>
+        </form>
+
+        <!-- Day Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="scheduleDayFilterBar">
+          <button type="button" data-day="All" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">All Days</button>
+          <button type="button" data-day="Monday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Mon</button>
+          <button type="button" data-day="Tuesday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Tue</button>
+          <button type="button" data-day="Wednesday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Wed</button>
+          <button type="button" data-day="Thursday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Thu</button>
+          <button type="button" data-day="Friday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Fri</button>
+          <button type="button" data-day="Saturday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Sat</button>
+          <button type="button" data-day="Sunday" class="sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Sun</button>
+        </div>
+
+        <div id="scheduleListContainer" class="space-y-2.5"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CUSTOM MODAL (Edit Name / Edit Coin Goal / Confirm Clear / View File)   -->
+  <!-- ======================================================================= -->
+  <div id="appModalOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-extrabold">Modal Title</h3>
+        <button id="modalCloseBtn" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-lg">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-3 text-sm"></div>
+      <div id="modalFooter" class="flex justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold shadow-xl"></div>
+
+  <!-- ======================================================================= -->
+  <!-- COMPLETE JAVASCRIPT APPLICATION LOGIC                                   -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. STATE, CONSTANTS & DEFAULT DATA
+    // =========================================================================
+    const USERS_STORAGE_KEY = "studyquest_users_v1";
+    const SESSION_STORAGE_KEY = "studyquest_active_session_v1";
+    const DB_NAME = "StudyQuestVaultDB";
+    const DB_STORE = "vaultFiles";
+
+    const ENCOURAGEMENTS = [
+      "Every small study session builds unstoppable momentum. You've got this!",
+      "Consistency beats cramming—stack those Study Coins one task at a time!",
+      "Future you is already thanking you for focusing today.",
+      "Great progress! Keep checking off your goals and leveling up your term bank."
+    ];
+
+    function createDefaultSubjects() {
+      return [
+        {
+          id: "sub_math",
+          name: "Mathematics",
+          code: "MATH",
+          icon: "📐",
+          theme: "indigo",
+          items: [
+            { id: "t1", title: "Complete Quadratic Equations Worksheet", category: "Worksheet", priority: "high", coins: 5, dueDate: "", completed: true },
+            { id: "t2", title: "Review Trigonometry Formulas", category: "Homework", priority: "medium", coins: 4, dueDate: "", completed: false }
+          ],
+          vault: []
+        },
+        {
+          id: "sub_sci",
+          name: "Science",
+          code: "SCI",
+          icon: "🔬",
+          theme: "emerald",
+          items: [
+            { id: "t3", title: "Summarize Cell Division Notes", category: "Homework", priority: "medium", coins: 5, dueDate: "", completed: false }
+          ],
+          vault: []
+        },
+        {
+          id: "sub_eng",
+          name: "English Literature",
+          code: "ENG",
+          icon: "📖",
+          theme: "amber",
+          items: [
+            { id: "t4", title: "Outline Persuasive Essay Draft", category: "Project", priority: "high", coins: 6, dueDate: "", completed: false }
+          ],
+          vault: []
+        },
+        {
+          id: "sub_hist",
+          name: "History & Geography",
+          code: "HIST",
+          icon: "🌍",
+          theme: "violet",
+          items: [],
+          vault: []
+        }
+      ];
+    }
+
+    function createDefaultSchedule() {
+      return [
+        { id: "sch_1", day: "Monday", time: "16:30", subjectId: "sub_math", topic: "Algebra Practice Problems", coins: 5, completed: false },
+        { id: "sch_2", day: "Wednesday", time: "17:00", subjectId: "sub_sci", topic: "Biology Flashcards & Revision", coins: 5, completed: false }
+      ];
+    }
+
+    const state = {
+      currentUser: null,
+      studentName: "Student",
+      coinGoal: 50,
+      activeListId: "sub_math",
+      lists: createDefaultSubjects(),
+      schedule: createDefaultSchedule(),
+      filter: "all",
+      searchQuery: "",
+      viewMode: "list",
+      workspaceTab: "subject",
+      scheduleDayFilter: "All",
+      draggedItemId: null,
+      sessionBlobCache: new Map(),
+      activeObjectUrl: null
+    };
+
+    // =========================================================================
+    // 2. INDEXEDDB STORAGE FOR OFFLINE STUDY FILES
+    // =========================================================================
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB unavailable"));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveFileBlob(id, file) {
+      state.sessionBlobCache.set(id, file);
+      try {
+        const db = await openVaultDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(file, id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        // Fallback already stored in sessionBlobCache
+      }
+    }
+
+    async function getFileBlob(id) {
+      if (state.sessionBlobCache.has(id)) {
+        return state.sessionBlobCache.get(id);
+      }
+      try {
+        const db = await openVaultDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 3. STUDENT DATA PERSISTENCE & ACCOUNTS
+    // =========================================================================
+    function getStorageKeyForUser(email) {
+      const safe = (email || "guest").toLowerCase().trim();
+      return `studyquest_data_v1_${safe}`;
+    }
+
+    function saveAppState() {
+      try {
+        const email = state.currentUser ? state.currentUser.email : "guest";
+        const payload = {
+          studentName: state.studentName,
+          coinGoal: state.coinGoal,
+          activeListId: state.activeListId,
+          lists: state.lists,
+          schedule: state.schedule,
+          viewMode: state.viewMode,
+          workspaceTab: state.workspaceTab
+        };
+        localStorage.setItem(getStorageKeyForUser(email), JSON.stringify(payload));
+      } catch (e) {
+        console.warn("Could not save state to localStorage", e);
+      }
+    }
+
+    function loadAppStateForUser(user) {
+      state.currentUser = user || null;
+      const email = user ? user.email : "guest";
+      try {
+        const raw = localStorage.getItem(getStorageKeyForUser(email));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.studentName = parsed.studentName || (user && user.name) || "Student";
+          state.coinGoal = Number(parsed.coinGoal) || 50;
+          state.lists = Array.isArray(parsed.lists) && parsed.lists.length ? parsed.lists : createDefaultSubjects();
+          state.activeListId = parsed.activeListId || state.lists[0].id;
+          state.schedule = Array.isArray(parsed.schedule) ? parsed.schedule : createDefaultSchedule();
+          state.viewMode = parsed.viewMode || "list";
+          state.workspaceTab = parsed.workspaceTab || "subject";
+          return;
+        }
+      } catch (e) {
+        console.warn("Failed to parse saved state", e);
+      }
+      state.studentName = (user && user.name) ? user.name : "Student";
+      state.coinGoal = 50;
+      state.lists = createDefaultSubjects();
+      state.activeListId = state.lists[0].id;
+      state.schedule = createDefaultSchedule();
+      saveAppState();
+    }
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    }
+
+    // =========================================================================
+    // 4. PORTAL NAVIGATION (WEBSITE <-> AUTH <-> APP)
+    // =========================================================================
+    function switchPortalView(viewName) {
+      const landingEl = document.getElementById("landingPageView");
+      const authEl = document.getElementById("authPageView");
+      const appEl = document.getElementById("mainAppWorkspace");
+
+      // If running inside the standalone downloaded app (where landingEl & authEl are stripped),
+      // always boot straight into the main StudyQuest app workspace.
+      if (!landingEl && !authEl) {
+        if (appEl) appEl.classList.remove("hidden");
+        return;
+      }
+
+      if (landingEl) landingEl.classList.toggle("hidden", viewName !== "landing");
+      if (authEl) authEl.classList.toggle("hidden", viewName !== "auth");
+      if (appEl) appEl.classList.toggle("hidden", viewName !== "app");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setAuthTab(mode) {
+      const signInForm = document.getElementById("signInForm");
+      const signUpForm = document.getElementById("signUpForm");
+      const tabIn = document.getElementById("tabSignInBtn");
+      const tabUp = document.getElementById("tabSignUpBtn");
+
+      if (mode === "signin") {
+        signInForm.classList.remove("hidden");
+        signUpForm.classList.add("hidden");
+        tabIn.className = "py-2 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400 transition";
+        tabUp.className = "py-2 rounded-lg text-slate-600 dark:text-slate-400 transition";
+      } else {
+        signUpForm.classList.remove("hidden");
+        signInForm.classList.add("hidden");
+        tabUp.className = "py-2 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400 transition";
+        tabIn.className = "py-2 rounded-lg text-slate-600 dark:text-slate-400 transition";
+      }
+    }
+
+    // =========================================================================
+    // 5. STANDALONE OFFLINE APP DOWNLOAD (APP-ONLY EXPORT)
+    // =========================================================================
+    function downloadOfflineAppHtml() {
+      try {
+        // Clone the current HTML document to build a clean, app-only offline bundle
+        const clonedDoc = document.documentElement.cloneNode(true);
+
+        // Remove the website landing page, how-to-use section, author bio, and online auth portal
+        // so the downloaded file contains ONLY the main StudyQuest student application
+        const landingEl = clonedDoc.querySelector("#landingPageView");
+        if (landingEl) landingEl.remove();
+
+        const authEl = clonedDoc.querySelector("#authPageView");
+        if (authEl) authEl.remove();
+
+        // Remove "Download Offline App" buttons inside the offline build
+        const authDownloadBtn = clonedDoc.querySelector("#authDownloadBtn");
+        if (authDownloadBtn) authDownloadBtn.remove();
+        const sidebarDownloadBtn = clonedDoc.querySelector("#sidebarDownloadBtn");
+        if (sidebarDownloadBtn) sidebarDownloadBtn.remove();
+
+        // Ensure the main app workspace is visible immediately on open
+        const mainWorkspace = clonedDoc.querySelector("#mainAppWorkspace");
+        if (mainWorkspace) {
+          mainWorkspace.classList.remove("hidden");
+        }
+
+        // Update page title to reflect the standalone offline app
+        const titleEl = clonedDoc.querySelector("title");
+        if (titleEl) {
+          titleEl.textContent = "StudyQuest — Offline Student App";
+        }
+
+        // Embed the current student profile, subjects, tasks, and schedule into the offline app
+        const exportPayload = {
+          user: state.currentUser || {
+            name: state.studentName || "Student",
+            grade: "Student",
+            email: "offline@studyquest.local"
+          },
+          appData: {
+            studentName: state.studentName,
+            coinGoal: state.coinGoal,
+            activeListId: state.activeListId,
+            lists: state.lists,
+            schedule: state.schedule,
+            viewMode: state.viewMode,
+            workspaceTab: state.workspaceTab,
+            darkMode: document.documentElement.classList.contains("dark")
+          }
+        };
+
+        const bodyEl = clonedDoc.querySelector("body");
+        if (bodyEl) {
+          const seedScript = document.createElement("script");
+          seedScript.textContent = `window.__STUDYQUEST_OFFLINE_SEED__ = ${JSON.stringify(exportPayload).replace(/<\/script>/gi, "<\\/script>")};`;
+          bodyEl.insertBefore(seedScript, bodyEl.firstChild);
+        }
+
+        const fullHtml = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "StudyQuest-App.html";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast("StudyQuest-App.html downloaded (App-Only Offline Edition)!");
+      } catch (err) {
+        console.error(err);
+        showToast("Could not generate offline app file.");
+      }
+    }
+
+    // =========================================================================
+    // 6. YOUTUBE THUMBNAIL & METADATA HELPERS
+    // =========================================================================
+    function getYouTubeVideoId(url) {
+      if (!url) return null;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+        /[?&]v=([A-Za-z0-9_-]{11})/
+      ];
+      for (const p of patterns) {
+        const m = url.match(p);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
+
+    async function updateYouTubeLivePreview(url) {
+      const card = document.getElementById("ytLivePreviewCard");
+      const thumbEl = document.getElementById("ytPreviewThumb");
+      const titleEl = document.getElementById("ytPreviewTitle");
+      const channelEl = document.getElementById("ytPreviewChannel");
+      const titleInput = document.getElementById("ytTitleInput");
+
+      const vid = getYouTubeVideoId(url);
+      if (!vid) {
+        card.classList.add("hidden");
+        return;
+      }
+
+      const thumbUrl = `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
+      thumbEl.src = thumbUrl;
+      titleEl.textContent = "Loading YouTube video info...";
+      channelEl.textContent = "YouTube";
+      card.classList.remove("hidden");
+
+      try {
+        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${vid}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.title) {
+            titleEl.textContent = data.title;
+            channelEl.textContent = data.author_name || "YouTube";
+            if (!titleInput.value.trim()) {
+              titleInput.value = data.title;
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        // Offline fallback
+      }
+      titleEl.textContent = `YouTube Study Video (${vid})`;
+    }
+
+    // =========================================================================
+    // 7. RENDERING ENGINE
+    // =========================================================================
+    function getActiveSubject() {
+      return state.lists.find(s => s.id === state.activeListId) || state.lists[0];
+    }
+
+    function calculateTotalEarnedCoins() {
+      let total = 0;
+      for (const sub of state.lists) {
+        for (const item of sub.items) {
+          if (item.completed) total += Number(item.coins) || 0;
+        }
+      }
+      for (const slot of state.schedule) {
+        if (slot.completed) total += Number(slot.coins) || 0;
+      }
+      return total;
+    }
+
+    function renderAll() {
+      const activeSub = getActiveSubject();
+      if (!activeSub) return;
+
+      // Update Greeting & User Label
+      document.getElementById("welcomeStudentHeading").textContent = `Welcome back, ${state.studentName}!`;
+      document.getElementById("sidebarUserLabel").textContent = state.currentUser
+        ? `${state.currentUser.name}${state.currentUser.grade ? " • " + state.currentUser.grade : ""}`
+        : `${state.studentName} • Guest Mode`;
+
+      // Update Coin Bank & KPIs
+      const earned = calculateTotalEarnedCoins();
+      const goal = Math.max(1, Number(state.coinGoal) || 50);
+      const pct = Math.min(100, Math.round((earned / goal) * 100));
+
+      document.getElementById("sidebarEarnedCoins").textContent = earned;
+      document.getElementById("sidebarCoinGoal").textContent = goal;
+      document.getElementById("sidebarCoinPercent").textContent = `${pct}%`;
+      document.getElementById("sidebarCoinBar").style.width = `${pct}%`;
+
+      const totalTasks = activeSub.items.length;
+      const doneTasks = activeSub.items.filter(i => i.completed).length;
+      const subPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      document.getElementById("kpiSubjectProgress").textContent = `${subPct}%`;
+      document.getElementById("kpiSubjectFraction").textContent = `${doneTasks} of ${totalTasks} completed`;
+      document.getElementById("kpiTotalCoins").textContent = `${earned} 🪙`;
+
+      const totalVault = state.lists.reduce((acc, s) => acc + (s.vault ? s.vault.length : 0), 0);
+      document.getElementById("kpiVaultCount").textContent = totalVault;
+      document.getElementById("kpiScheduleCount").textContent = state.schedule.length;
+
+      // Active Subject Header
+      document.getElementById("activeSubjectIcon").textContent = activeSub.icon;
+      document.getElementById("activeSubjectTitle").textContent = activeSub.name;
+      document.getElementById("activeSubjectCodePill").textContent = activeSub.code;
+
+      renderSidebarSubjects();
+      renderTasks();
+      renderVault();
+      renderSchedule();
+      populateScheduleSubjectSelect();
+    }
+
+    function renderSidebarSubjects() {
+      const container = document.getElementById("subjectsListContainer");
+      document.getElementById("subjectCountBadge").textContent = state.lists.length;
+      container.innerHTML = "";
+
+      for (const sub of state.lists) {
+        const isActive = sub.id === state.activeListId;
+        const done = sub.items.filter(i => i.completed).length;
+        const total = sub.items.length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-semibold transition ${
+          isActive
+            ? "bg-indigo-600 text-white shadow-sm"
+            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base">${sub.icon}</span>
+            <span class="truncate">${escapeHtml(sub.name)}</span>
+          </div>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded-md ${
+            isActive ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+          }">${done}/${total}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.activeListId = sub.id;
+          saveAppState();
+          renderAll();
+        });
+
+        container.appendChild(btn);
+      }
+    }
+
+    function renderTasks() {
+      const activeSub = getActiveSubject();
+      const container = document.getElementById("tasksContainer");
+      container.innerHTML = "";
+
+      container.className = state.viewMode === "grid"
+        ? "grid grid-cols-1 md:grid-cols-2 gap-3"
+        : "space-y-2.5";
+
+      const query = state.searchQuery.trim().toLowerCase();
+      const filtered = activeSub.items.filter(item => {
+        if (state.filter === "active" && item.completed) return false;
+        if (state.filter === "completed" && !item.completed) return false;
+        if (query && !item.title.toLowerCase().includes(query) && !item.category.toLowerCase().includes(query)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-500">
+            No study tasks here yet. Add a homework, worksheet, or quiz task above to earn Study Coins!
+          </div>
+        `;
+        return;
+      }
+
+      const priorityBadgeColors = {
+        high: "bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300",
+        medium: "bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300",
+        low: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+      };
+
+      for (const item of filtered) {
+        const card = document.createElement("div");
+        card.draggable = true;
+        card.className = `p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between gap-3 transition ${
+          item.completed ? "opacity-75" : ""
+        }`;
+
+        card.addEventListener("dragstart", () => {
+          state.draggedItemId = item.id;
+        });
+        card.addEventListener("dragover", e => e.preventDefault());
+        card.addEventListener("drop", () => {
+          if (!state.draggedItemId || state.draggedItemId === item.id) return;
+          const items = activeSub.items;
+          const fromIdx = items.findIndex(i => i.id === state.draggedItemId);
+          const toIdx = items.findIndex(i => i.id === item.id);
+          if (fromIdx > -1 && toIdx > -1) {
+            const [moved] = items.splice(fromIdx, 1);
+            items.splice(toIdx, 0, moved);
+            saveAppState();
+            renderTasks();
+          }
+        });
+
+        const leftWrap = document.createElement("div");
+        leftWrap.className = "flex items-start gap-3 min-w-0 flex-1";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.completed;
+        checkbox.className = "mt-1 w-4 h-4 rounded accent-indigo-600 cursor-pointer";
+        checkbox.addEventListener("change", () => {
+          item.completed = checkbox.checked;
+          saveAppState();
+          renderAll();
+          if (item.completed) {
+            showToast(`+${item.coins} Study Coins earned!`);
+          }
+        });
+
+        const infoDiv = document.createElement("div");
+        infoDiv.className = "min-w-0 flex-1 space-y-1";
+        infoDiv.innerHTML = `
+          <div class="text-sm font-bold ${item.completed ? "line-through text-slate-400" : ""}">${escapeHtml(item.title)}</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold">${escapeHtml(item.category)}</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold capitalize ${priorityBadgeColors[item.priority] || priorityBadgeColors.medium}">${item.priority}</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">+${item.coins} 🪙</span>
+            ${item.dueDate ? `<span class="text-slate-400">Due: ${escapeHtml(item.dueDate)}</span>` : ""}
+          </div>
+        `;
+
+        leftWrap.appendChild(checkbox);
+        leftWrap.appendChild(infoDiv);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.title = "Delete Task";
+        delBtn.className = "p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs";
+        delBtn.textContent = "🗑️";
+        delBtn.addEventListener("click", () => {
+          activeSub.items = activeSub.items.filter(i => i.id !== item.id);
+          saveAppState();
+          renderAll();
+        });
+
+        card.appendChild(leftWrap);
+        card.appendChild(delBtn);
+        container.appendChild(card);
+      }
+    }
+
+    function renderVault() {
+      const activeSub = getActiveSubject();
+      const container = document.getElementById("vaultItemsContainer");
+      container.innerHTML = "";
+
+      const vaultItems = activeSub.vault || [];
+      if (vaultItems.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-5 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+            No study files or YouTube lessons saved for ${escapeHtml(activeSub.name)} yet.
+          </div>
+        `;
+        return;
+      }
+
+      for (const entry of vaultItems) {
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 overflow-hidden flex flex-col justify-between";
+
+        if (entry.type === "youtube") {
+          const thumb = entry.videoId ? `https://img.youtube.com/vi/${entry.videoId}/hqdefault.jpg` : "";
+          card.innerHTML = `
+            <div>
+              ${thumb ? `<img src="${thumb}" alt="Video thumbnail" class="w-full h-32 object-cover bg-slate-200" />` : ""}
+              <div class="p-3 space-y-1">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">YouTube Lesson</span>
+                <div class="text-xs font-bold line-clamp-2 pt-1">${escapeHtml(entry.title)}</div>
+              </div>
+            </div>
+            <div class="p-3 pt-0 flex items-center justify-between gap-2">
+              <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-center text-xs font-bold">
+                Open on YouTube ↗
+              </a>
+              <button type="button" data-del-vault="${entry.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="p-3 space-y-1.5">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Offline File</span>
+              <div class="text-xs font-bold truncate pt-1">${escapeHtml(entry.title)}</div>
+              <div class="text-[11px] text-slate-400">${formatBytes(entry.size || 0)}</div>
+            </div>
+            <div class="p-3 pt-0 flex items-center justify-between gap-2">
+              <button type="button" data-download-vault="${entry.id}" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                Download File
+              </button>
+              <button type="button" data-del-vault="${entry.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+            </div>
+          `;
+        }
+
+        const delBtn = card.querySelector("[data-del-vault]");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            activeSub.vault = activeSub.vault.filter(v => v.id !== entry.id);
+            saveAppState();
+            renderAll();
+          });
+        }
+
+        const dlBtn = card.querySelector("[data-download-vault]");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", async () => {
+            const blob = await getFileBlob(entry.id);
+            if (!blob) {
+              showToast("File data not found in browser storage.");
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = entry.fileName || entry.title || "study-file";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+          });
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    function populateScheduleSubjectSelect() {
+      const sel = document.getElementById("scheduleSubjectInput");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = "";
+      for (const sub of state.lists) {
+        const opt = document.createElement("option");
+        opt.value = sub.id;
+        opt.textContent = `${sub.icon} ${sub.name}`;
+        sel.appendChild(opt);
+      }
+      if (prev && state.lists.some(s => s.id === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById("scheduleListContainer");
+      container.innerHTML = "";
+
+      const filtered = state.schedule.filter(slot =>
+        state.scheduleDayFilter === "All" ? true : slot.day === state.scheduleDayFilter
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-500">
+            No study sessions scheduled for this filter. Add a session above!
+          </div>
+        `;
+        return;
+      }
+
+      for (const slot of filtered) {
+        const sub = state.lists.find(s => s.id === slot.subjectId) || state.lists[0];
+        const row = document.createElement("div");
+        row.className = `p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 ${
+          slot.completed ? "opacity-75" : ""
+        }`;
+
+        const left = document.createElement("div");
+        left.className = "flex items-center gap-3 min-w-0";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = slot.completed;
+        cb.className = "w-4 h-4 rounded accent-indigo-600 cursor-pointer";
+        cb.addEventListener("change", () => {
+          slot.completed = cb.checked;
+          saveAppState();
+          renderAll();
+          if (slot.completed) showToast(`+${slot.coins} Study Coins earned!`);
+        });
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "min-w-0";
+        textDiv.innerHTML = `
+          <div class="text-sm font-bold ${slot.completed ? "line-through text-slate-400" : ""}">
+            ${escapeHtml(slot.topic)}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5">
+            <span class="font-semibold text-indigo-600 dark:text-indigo-400">${escapeHtml(slot.day)} • ${escapeHtml(slot.time)}</span>
+            <span>•</span>
+            <span>${sub ? `${sub.icon} ${escapeHtml(sub.name)}` : "Study"}</span>
+            <span class="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">+${slot.coins} 🪙</span>
+          </div>
+        `;
+
+        left.appendChild(cb);
+        left.appendChild(textDiv);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs";
+        delBtn.textContent = "🗑️";
+        delBtn.addEventListener("click", () => {
+          state.schedule = state.schedule.filter(s => s.id !== slot.id);
+          saveAppState();
+          renderAll();
+        });
+
+        row.appendChild(left);
+        row.appendChild(delBtn);
+        container.appendChild(row);
+      }
+    }
+
+    // =========================================================================
+    // 8. MODAL, TOAST & UTILITY HELPERS
+    // =========================================================================
+    function openModal({ title, bodyHtml, confirmText = "Save", onConfirm }) {
+      const overlay = document.getElementById("appModalOverlay");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      confirmBtn.textContent = confirmText;
+
+      const close = () => overlay.classList.add("hidden");
+      document.getElementById("modalCloseBtn").onclick = close;
+      document.getElementById("modalCancelBtn").onclick = close;
+      confirmBtn.onclick = () => {
+        if (onConfirm) onConfirm();
+        close();
+      };
+      overlay.classList.remove("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("studyquest_dark_mode", isDark ? "1" : "0");
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function init() {
+      // Restore dark mode preference
+      if (localStorage.getItem("studyquest_dark_mode") === "1") {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Check if running inside the standalone downloaded offline app
+      if (window.__STUDYQUEST_OFFLINE_SEED__) {
+        const seed = window.__STUDYQUEST_OFFLINE_SEED__;
+        state.currentUser = seed.user || null;
+        if (seed.appData) {
+          state.studentName = seed.appData.studentName || "Student";
+          state.coinGoal = seed.appData.coinGoal || 50;
+          state.lists = seed.appData.lists || createDefaultSubjects();
+          state.activeListId = seed.appData.activeListId || state.lists[0].id;
+          state.schedule = seed.appData.schedule || createDefaultSchedule();
+          state.viewMode = seed.appData.viewMode || "list";
+          state.workspaceTab = seed.appData.workspaceTab || "subject";
+          if (seed.appData.darkMode) {
+            document.documentElement.classList.add("dark");
+          }
+        }
+        renderAll();
+        switchPortalView("app");
+      } else {
+        // Check active session in normal website mode
+        try {
+          const savedSession = localStorage.getItem(SESSION_STORAGE_KEY);
+          if (savedSession) {
+            const user = JSON.parse(savedSession);
+            loadAppStateForUser(user);
+          } else {
+            loadAppStateForUser(null);
+          }
+        } catch {
+          loadAppStateForUser(null);
+        }
+        renderAll();
+        switchPortalView("landing");
+      }
+
+      // Rotate encouragement message
+      document.getElementById("encouragementQuote").textContent =
+        ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+
+      // Landing & Portal Buttons (guarded for standalone offline mode)
+      const landingDarkBtn = document.getElementById("landingDarkBtn");
+      if (landingDarkBtn) landingDarkBtn.addEventListener("click", toggleDarkMode);
+
+      const navLoginBtn = document.getElementById("navLoginBtn");
+      if (navLoginBtn) {
+        navLoginBtn.addEventListener("click", () => {
+          setAuthTab("signin");
+          switchPortalView("auth");
+        });
+      }
+
+      const navSignupBtn = document.getElementById("navSignupBtn");
+      if (navSignupBtn) {
+        navSignupBtn.addEventListener("click", () => {
+          setAuthTab("signup");
+          switchPortalView("auth");
+        });
+      }
+
+      const heroUseOnlineBtn = document.getElementById("heroUseOnlineBtn");
+      if (heroUseOnlineBtn) {
+        heroUseOnlineBtn.addEventListener("click", () => {
+          renderAll();
+          switchPortalView("app");
+        });
+      }
+
+      const heroDownloadAppBtn = document.getElementById("heroDownloadAppBtn");
+      if (heroDownloadAppBtn) heroDownloadAppBtn.addEventListener("click", downloadOfflineAppHtml);
+
+      const authDownloadBtn = document.getElementById("authDownloadBtn");
+      if (authDownloadBtn) authDownloadBtn.addEventListener("click", downloadOfflineAppHtml);
+
+      const sidebarDownloadBtn = document.getElementById("sidebarDownloadBtn");
+      if (sidebarDownloadBtn) sidebarDownloadBtn.addEventListener("click", downloadOfflineAppHtml);
+
+      const backToLandingBtn = document.getElementById("backToLandingBtn");
+      if (backToLandingBtn) backToLandingBtn.addEventListener("click", () => switchPortalView("landing"));
+
+      // Auth Tab Switching & Forms
+      const tabSignInBtn = document.getElementById("tabSignInBtn");
+      if (tabSignInBtn) tabSignInBtn.addEventListener("click", () => setAuthTab("signin"));
+
+      const tabSignUpBtn = document.getElementById("tabSignUpBtn");
+      if (tabSignUpBtn) tabSignUpBtn.addEventListener("click", () => setAuthTab("signup"));
+
+      const signInForm = document.getElementById("signInForm");
+      if (signInForm) {
+        signInForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+          const password = document.getElementById("loginPasswordInput").value;
+          const errEl = document.getElementById("authErrorMsg");
+
+          const users = getRegisteredUsers();
+          const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
+          if (!matched) {
+            errEl.textContent = "Invalid student email/username or password.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          errEl.classList.add("hidden");
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(matched));
+          loadAppStateForUser(matched);
+          renderAll();
+          switchPortalView("app");
+          showToast(`Welcome back, ${matched.name}!`);
+        });
+      }
+
+      const signUpForm = document.getElementById("signUpForm");
+      if (signUpForm) {
+        signUpForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const name = document.getElementById("signupNameInput").value.trim();
+          const grade = document.getElementById("signupGradeInput").value.trim();
+          const email = document.getElementById("signupEmailInput").value.trim().toLowerCase();
+          const password = document.getElementById("signupPasswordInput").value;
+          const errEl = document.getElementById("signupErrorMsg");
+
+          const users = getRegisteredUsers();
+          if (users.some(u => u.email.toLowerCase() === email)) {
+            errEl.textContent = "An account with this email/username already exists.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          errEl.classList.add("hidden");
+          const newUser = { name, grade, email, password };
+          users.push(newUser);
+          saveRegisteredUsers(users);
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(newUser));
+          loadAppStateForUser(newUser);
+          renderAll();
+          switchPortalView("app");
+          showToast(`Account created! Welcome, ${name}!`);
+        });
+      }
+
+      const continueGuestBtn = document.getElementById("continueGuestBtn");
+      if (continueGuestBtn) {
+        continueGuestBtn.addEventListener("click", () => {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          loadAppStateForUser(null);
+          renderAll();
+          switchPortalView("app");
+        });
+      }
+
+      // Main App Workspace Controls
+      document.getElementById("appDarkToggleBtn").addEventListener("click", toggleDarkMode);
+
+      document.getElementById("exitToWebsiteBtn").addEventListener("click", () => {
+        if (document.getElementById("landingPageView")) {
+          switchPortalView("landing");
+        } else {
+          showToast("Running in standalone offline app mode.");
+        }
+      });
+
+      // Add Subject
+      document.getElementById("addSubjectForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("newSubjectName").value.trim();
+        if (!name) return;
+        const codeRaw = document.getElementById("newSubjectCode").value.trim().toUpperCase();
+        const code = codeRaw || name.slice(0, 4).toUpperCase();
+        const icon = document.getElementById("newSubjectIcon").value;
+        const theme = document.getElementById("newSubjectTheme").value;
+
+        const newSub = {
+          id: "sub_" + Date.now(),
+          name,
+          code,
+          icon,
+          theme,
+          items: [],
+          vault: []
+        };
+        state.lists.push(newSub);
+        state.activeListId = newSub.id;
+        document.getElementById("newSubjectName").value = "";
+        document.getElementById("newSubjectCode").value = "";
+        saveAppState();
+        renderAll();
+        showToast(`Added subject: ${name}`);
+      });
+
+      // Edit Student Name
+      document.getElementById("editStudentNameBtn").addEventListener("click", () => {
+        openModal({
+          title: "Edit Student Display Name",
+          bodyHtml: `<input id="modalNameInput" type="text" value="${escapeHtml(state.studentName)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />`,
+          onConfirm: () => {
+            const val = document.getElementById("modalNameInput").value.trim();
+            if (val) {
+              state.studentName = val;
+              saveAppState();
+              renderAll();
+            }
+          }
+        });
+      });
+
+      // Edit Coin Goal
+      document.getElementById("editCoinGoalBtn").addEventListener("click", () => {
+        openModal({
+          title: "Set Term Study Coin Goal",
+          bodyHtml: `<input id="modalGoalInput" type="number" min="5" max="10000" value="${state.coinGoal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />`,
+          onConfirm: () => {
+            const val = Number(document.getElementById("modalGoalInput").value);
+            if (val >= 5) {
+              state.coinGoal = val;
+              saveAppState();
+              renderAll();
+            }
+          }
+        });
+      });
+
+      // Clear All Tasks & Schedule
+      document.getElementById("clearAllWorkspaceBtn").addEventListener("click", () => {
+        openModal({
+          title: "Clear All Tasks & Schedule?",
+          bodyHtml: `<p class="text-slate-600 dark:text-slate-300">This will remove all tasks across all subjects and clear your weekly schedule slots. Your subjects and Study Vault files will remain intact.</p>`,
+          confirmText: "Yes, Clear All",
+          onConfirm: () => {
+            for (const sub of state.lists) {
+              sub.items = [];
+            }
+            state.schedule = [];
+            saveAppState();
+            renderAll();
+            showToast("All tasks and schedule slots cleared.");
+          }
+        });
+      });
+
+      // Workspace Tabs (Checklist vs Schedule)
+      document.getElementById("tabSubjectWorkspaceBtn").addEventListener("click", () => {
+        state.workspaceTab = "subject";
+        document.getElementById("subjectWorkspaceView").classList.remove("hidden");
+        document.getElementById("scheduleWorkspaceView").classList.add("hidden");
+        document.getElementById("tabSubjectWorkspaceBtn").className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition";
+        document.getElementById("tabScheduleWorkspaceBtn").className = "px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition";
+      });
+
+      document.getElementById("tabScheduleWorkspaceBtn").addEventListener("click", () => {
+        state.workspaceTab = "schedule";
+        document.getElementById("scheduleWorkspaceView").classList.remove("hidden");
+        document.getElementById("subjectWorkspaceView").classList.add("hidden");
+        document.getElementById("tabScheduleWorkspaceBtn").className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition";
+        document.getElementById("tabSubjectWorkspaceBtn").className = "px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition";
+      });
+
+      // Add Study Task
+      document.getElementById("addTaskForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const title = document.getElementById("taskTitleInput").value.trim();
+        if (!title) return;
+        const activeSub = getActiveSubject();
+        activeSub.items.unshift({
+          id: "task_" + Date.now(),
+          title,
+          category: document.getElementById("taskCategoryInput").value,
+          priority: document.getElementById("taskPriorityInput").value,
+          coins: Number(document.getElementById("taskCoinsInput").value) || 5,
+          dueDate: document.getElementById("taskDueDateInput").value || "",
+          completed: false
+        });
+        document.getElementById("taskTitleInput").value = "";
+        saveAppState();
+        renderAll();
+        showToast("Study task added!");
+      });
+
+      // Task Filters, Search & View Mode
+      document.querySelectorAll(".task-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll(".task-filter-btn").forEach(b => {
+            b.className = b === btn
+              ? "task-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+              : "task-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800";
+          });
+          renderTasks();
+        });
+      });
+
+      document.getElementById("taskSearchInput").addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById("toggleViewModeBtn").addEventListener("click", e => {
+        state.viewMode = state.viewMode === "list" ? "grid" : "list";
+        e.target.textContent = state.viewMode === "list" ? "Grid View" : "List View";
+        saveAppState();
+        renderTasks();
+      });
+
+      // YouTube Live Preview & Add to Study Vault
+      document.getElementById("ytUrlInput").addEventListener("input", e => {
+        updateYouTubeLivePreview(e.target.value.trim());
+      });
+
+      document.getElementById("addYoutubeVaultForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const url = document.getElementById("ytUrlInput").value.trim();
+        const vid = getYouTubeVideoId(url);
+        if (!vid) {
+          showToast("Please paste a valid YouTube video URL.");
+          return;
+        }
+        const customTitle = document.getElementById("ytTitleInput").value.trim();
+        const activeSub = getActiveSubject();
+        if (!activeSub.vault) activeSub.vault = [];
+
+        activeSub.vault.unshift({
+          id: "yt_" + Date.now(),
+          type: "youtube",
+          videoId: vid,
+          url,
+          title: customTitle || `YouTube Study Video (${vid})`
+        });
+
+        document.getElementById("ytUrlInput").value = "";
+        document.getElementById("ytTitleInput").value = "";
+        document.getElementById("ytLivePreviewCard").classList.add("hidden");
+        saveAppState();
+        renderAll();
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Add Offline File to Study Vault
+      document.getElementById("addFileVaultForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const fileInput = document.getElementById("vaultFileInput");
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+
+        const label = document.getElementById("vaultFileNoteInput").value.trim() || file.name;
+        const entryId = "file_" + Date.now();
+        await saveFileBlob(entryId, file);
+
+        const activeSub = getActiveSubject();
+        if (!activeSub.vault) activeSub.vault = [];
+        activeSub.vault.unshift({
+          id: entryId,
+          type: "file",
+          title: label,
+          fileName: file.name,
+          size: file.size
+        });
+
+        fileInput.value = "";
+        document.getElementById("vaultFileNoteInput").value = "";
+        saveAppState();
+        renderAll();
+        showToast("Study file saved to Offline Vault!");
+      });
+
+      // Add Weekly Schedule Slot
+      document.getElementById("addScheduleForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const topic = document.getElementById("scheduleTopicInput").value.trim();
+        if (!topic) return;
+
+        state.schedule.push({
+          id: "sch_" + Date.now(),
+          day: document.getElementById("scheduleDayInput").value,
+          time: document.getElementById("scheduleTimeInput").value,
+          subjectId: document.getElementById("scheduleSubjectInput").value,
+          topic,
+          coins: Number(document.getElementById("scheduleCoinsInput").value) || 5,
+          completed: false
+        });
+
+        document.getElementById("scheduleTopicInput").value = "";
+        saveAppState();
+        renderAll();
+        showToast("Study session added to weekly schedule!");
+      });
+
+      // Schedule Day Filter Buttons
+      document.querySelectorAll(".sched-day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.scheduleDayFilter = btn.dataset.day;
+          document.querySelectorAll(".sched-day-btn").forEach(b => {
+            b.className = b === btn
+              ? "sched-day-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+              : "sched-day-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800";
+          });
+          renderSchedule();
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
